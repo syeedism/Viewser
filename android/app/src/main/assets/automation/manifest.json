@@ -1,0 +1,8 @@
+{
+  "manifest_version": 2,
+  "name": "Aegis Automation",
+  "version": "1.0",
+  "browser_specific_settings": { "gecko": { "id": "automation@aegis.local" } },
+  "permissions": ["nativeMessaging", "geckoViewAddons", "<all_urls>"],
+  "content_scripts": [{ "matches": ["http://*/*", "https://*/*"], "js": ["content.js"], "run_at": "document_end" }]
+}

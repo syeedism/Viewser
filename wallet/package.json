@@ -1,0 +1,17 @@
+{
+  "name": "aegis-wallet",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild app.js --bundle --minify --format=iife --platform=browser --define:global=globalThis --inject:shim.js --outfile=../android/app/src/main/assets/wallet/wallet.js",
+    "test": "node test.js"
+  },
+  "dependencies": {
+    "@solana/spl-token": "0.4.13",
+    "@solana/web3.js": "1.98.0",
+    "buffer": "6.0.3",
+    "ethers": "6.13.5",
+    "tronweb": "6.0.0"
+  },
+  "devDependencies": { "esbuild": "0.25.0" }
+}

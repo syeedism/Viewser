@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://ethereum-rpc.publicnode.com https://bsc-rpc.publicnode.com https://polygon-bor-rpc.publicnode.com https://arbitrum-one-rpc.publicnode.com https://base-rpc.publicnode.com https://api.trongrid.io https://solana-rpc.publicnode.com; base-uri 'none'; form-action 'none'">
+<title>Wallet</title>
+<link rel="stylesheet" href="wallet.css">
+</head>
+<body>
+<h1>Wallet</h1>
+<section id="import" hidden>
+  <p>Import a secret phrase (12–24 words) or a private key.</p>
+  <textarea id="secret" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Secret phrase or private key"></textarea>
+  <input id="password" type="password" placeholder="New wallet password (8+ characters)">
+  <input id="password2" type="password" placeholder="Repeat password">
+  <button id="save">Import wallet</button>
+</section>
+<section id="unlock" hidden>
+  <input id="unlockPassword" type="password" placeholder="Wallet password">
+  <button id="unlockButton">Unlock</button>
+</section>
+<section id="main" hidden>
+  <select id="chain"></select>
+  <p id="address" class="address"></p>
+  <button id="copy" class="small">Copy address</button>
+  <button id="refresh" class="small">Refresh</button>
+  <p class="balance"><b id="coinBalance"></b> <span id="coin"></span></p>
+  <p class="balance"><b id="tokenBalance"></b> <span id="token"></span></p>
+  <h2>Send</h2>
+  <select id="asset"><option value="coin"></option><option value="token"></option></select>
+  <input id="to" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Recipient address">
+  <input id="amount" inputmode="decimal" placeholder="Amount">
+  <button id="send">Review and send</button>
+</section>
+<p id="status" class="address"></p>
+<button id="remove" class="small danger" hidden>Remove wallet</button>
+<script src="wallet.js"></script>
+</body>
+</html>

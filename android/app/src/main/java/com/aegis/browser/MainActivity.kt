@@ -15,7 +15,7 @@ import org.mozilla.geckoview.ContentBlocking
 import org.mozilla.geckoview.GeckoRuntime
 import org.mozilla.geckoview.GeckoRuntimeSettings
 
-private enum class Section { WEB, WALLET, PAINT, AI }
+private enum class Section { WEB, WALLET, PAINT, AI, BOT }
 
 class MainActivity : Activity() {
     lateinit var extensions: Extensions
@@ -24,6 +24,8 @@ class MainActivity : Activity() {
     private val painter by lazy { Painter(this) }
     private var wallet: Wallet? = null
     private var ai: Ai? = null
+    private lateinit var automation: Automation
+    private lateinit var bot: Bot
     private var section = Section.WEB
     private lateinit var holder: FrameLayout
     private lateinit var sidebar: LinearLayout
@@ -63,7 +65,10 @@ class MainActivity : Activity() {
             }
         })
 
-        browser = Browser(this, engine, store) { if (ready) drawSidebar() }
+        automation = Automation(engine) { bot.log(it) }
+        browser = Browser(this, engine, store, { automation.attach(it) }) { if (ready) drawSidebar() }
+        browser.onClose = { automation.forget(it) }
+        bot = Bot(this, { automation }, store, { browser.tab }) { show(Section.WEB) }
         extensions = Extensions(this, engine) { show(Section.WEB); browser.add(it) }
         val saved = store.openTabs
         saved.forEach { browser.add(it) }
@@ -87,6 +92,7 @@ class MainActivity : Activity() {
             Section.WALLET -> (wallet ?: Wallet(this).also { wallet = it }).view
             Section.PAINT -> painter.layout
             Section.AI -> (ai ?: Ai(this, runtime!!, store).also { ai = it }).layout
+            Section.BOT -> bot.layout
         }
         holder.addView(view)
         // No screenshots or screen recording while keys may be on screen.
@@ -105,6 +111,7 @@ class MainActivity : Activity() {
         item("👛\nWallet", section == Section.WALLET) { show(Section.WALLET) }
         item("✍️\nPaint", section == Section.PAINT) { show(Section.PAINT) }
         item("✨\nAI", section == Section.AI) { show(Section.AI) }
+        item("🤖\nBot", section == Section.BOT) { show(Section.BOT) }
         sidebar.addView(View(this).apply { setBackgroundColor(Color.DKGRAY) }, dp(56), dp(1))
         browser.tabs.forEachIndexed { index, tab ->
             val label = "${index + 1}\n" + tab.title.take(7)
@@ -140,6 +147,7 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        automation.stop()
         browser.tabs.forEach { it.session.close() }
         super.onDestroy()
     }
