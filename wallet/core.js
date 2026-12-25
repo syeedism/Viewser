@@ -91,8 +91,10 @@ export async function balances(chainKey, addresses) {
   const connection = new Connection(chain.rpc, 'confirmed');
   const key = new PublicKey(owner);
   const coin = await connection.getBalance(key);
-  const accounts = await connection.getParsedTokenAccountsByOwner(key, { mint: new PublicKey(token) });
-  const units = accounts.value.reduce((sum, a) => sum + BigInt(a.account.data.parsed.info.tokenAmount.amount), 0n);
+  // The free endpoint refuses searches, so read the standard token account, which is also the one send() uses.
+  const account = getAssociatedTokenAddressSync(new PublicKey(token), key);
+  const units = (await connection.getAccountInfo(account))
+    ? BigInt((await connection.getTokenAccountBalance(account)).value.amount) : 0n;
   return [ethers.formatUnits(coin, 9), ethers.formatUnits(units, decimals)];
 }
 
