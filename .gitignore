@@ -6,3 +6,5 @@ coverage/
 *.log
 .env*
 !.env.example
+wallet/node_modules/
+android/app/src/main/assets/wallet/wallet.js
