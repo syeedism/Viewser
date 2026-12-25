@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.aegis.browser"
-    compileSdk = 37
+    compileSdk { version = release(37) { minorApiLevel = 2 } }
     defaultConfig {
         applicationId = "com.aegis.suite"
         minSdk = 26
