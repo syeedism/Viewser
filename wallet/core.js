@@ -91,10 +91,10 @@ export async function balances(chainKey, addresses) {
   const connection = new Connection(chain.rpc, 'confirmed');
   const key = new PublicKey(owner);
   const coin = await connection.getBalance(key);
-  // The free endpoint refuses searches, so read the standard token account, which is also the one send() uses.
-  const account = getAssociatedTokenAddressSync(new PublicKey(token), key);
-  const units = (await connection.getAccountInfo(account))
-    ? BigInt((await connection.getTokenAccountBalance(account)).value.amount) : 0n;
+  // The free endpoint refuses token searches, so read the standard token account, which is also the one send() uses.
+  const info = await connection.getAccountInfo(getAssociatedTokenAddressSync(new PublicKey(token), key));
+  // A token account stores its amount as 8 little-endian bytes after the mint and owner.
+  const units = info ? info.data.readBigUInt64LE(64) : 0n;
   return [ethers.formatUnits(coin, 9), ethers.formatUnits(units, decimals)];
 }
 
