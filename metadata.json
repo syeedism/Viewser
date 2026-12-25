@@ -1,0 +1,6 @@
+{
+  "name": "Aegis Privacy Browser & Automation Workstation",
+  "description": "Next-generation web browser workstation featuring custom extension installation, background automation bot, per-tab dedicated VPN routing, and anti-detect device fingerprint cloaking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

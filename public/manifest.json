@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Aegis Privacy Browser & Automation Workstation",
+  "short_name": "AegisBrowser",
+  "description": "Privacy browser workstation with custom extensions, background automation bot, per-tab VPN, and anti-detect cloaking.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
